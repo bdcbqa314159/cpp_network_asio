@@ -1,0 +1,67 @@
+# C++ build artifacts
+*.o
+*.obj
+*.so
+*.dll
+*.exe
+*.out
+*.a
+*.lib
+*.lo
+*.d
+*.gch
+*.pch
+
+# CMake build folders
+/build/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+
+# Ninja build files
+/build.ninja
+/.ninja_deps
+/.ninja_log
+
+# Visual Studio Code
+.vscode/
+
+# Python virtual environments
+venv/
+.env/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Logs and temp files
+*.log
+*.tmp
+*.swp
+*.swo
+
+# Conan/vcpkg
+/conan/
+/vcpkg_installed/
+
+# MacOS
+.DS_Store
+
+# Other
+*.bak
+
+# Credentials and secrets
+credentials*.json
+secret*.json
+*.secrets.json
+
+# Config files
+config*.json
+*.config.json
+
+# Data from the book
+B04601_Code/
