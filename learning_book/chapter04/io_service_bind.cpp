@@ -1,0 +1,39 @@
+#include <boost/asio.hpp>
+// #include <boost/bind.hpp>
+#include <boost/shared_ptr.hpp>
+#include <boost/thread.hpp>
+#include <functional>
+#include <iostream>
+
+void workerThread(boost::shared_ptr<boost::asio::io_service>, int);
+
+int main() {
+
+  boost::shared_ptr<boost::asio::io_service> io_svc(
+      new boost::asio::io_service);
+
+  boost::shared_ptr<boost::asio::io_service::work> worker(
+      new boost::asio::io_service::work(*io_svc));
+
+  std::cout << "Press any key to exit\n";
+
+  boost::thread_group threads;
+
+  for (int i = 1; i <= 5; ++i) {
+    threads.create_thread(std::bind(&workerThread, io_svc, i));
+  }
+
+  std::cin.get();
+  io_svc->stop();
+
+  threads.join_all();
+
+  return 0;
+}
+
+void workerThread(boost::shared_ptr<boost::asio::io_service> iosvc,
+                  int counter) {
+  std::cout << counter << ".\n";
+  iosvc->run();
+  std::cout << "End.\n";
+}
