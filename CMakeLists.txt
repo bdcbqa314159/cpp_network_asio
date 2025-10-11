@@ -12,3 +12,4 @@ if (CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
 endif()
 
 add_subdirectory(learning_book)
+# add_subdirectory(learning_doc)
