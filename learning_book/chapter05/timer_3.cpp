@@ -47,8 +47,8 @@ int main() {
       new boost::asio::deadline_timer(*io_svc));
 
   timer->expires_from_now(boost::posix_time::seconds(1));
-  timer->async_wait(
-      std::bind(&timeHandler, std::placeholders::_1, timer, strand));
+  timer->async_wait(strand->wrap(
+      std::bind(&timeHandler, std::placeholders::_1, timer, strand)));
 
   std::cin.get();
   io_svc->stop();
