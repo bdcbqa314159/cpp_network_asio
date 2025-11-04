@@ -8,66 +8,38 @@ target_link_libraries(connectsync
     Boost::thread
 )
 
-# add_executable(strand strand.cpp)
+add_executable(connectasync connectasync.cpp)
 
-# target_link_libraries(strand 
-#     PRIVATE 
-#     Boost::thread
-# )
+target_link_libraries(connectasync 
+    PRIVATE 
+    Boost::thread
+)
 
-# add_executable(strand_wrap strand_wrap.cpp)
+add_executable(serverasync serverasync.cpp)
 
-# target_link_libraries(strand_wrap 
-#     PRIVATE 
-#     Boost::thread
-# )
+target_link_libraries(serverasync 
+    PRIVATE 
+    Boost::thread
+)
 
-# add_executable(exception exception.cpp)
 
-# target_link_libraries(exception 
-#     PRIVATE 
-#     Boost::thread
-# )
+add_executable(readwritesocket readwritesocket.cpp)
 
-# add_executable(exception_2 exception_2.cpp)
+target_link_libraries(readwritesocket 
+    PRIVATE 
+    Boost::thread
+)
 
-# target_link_libraries(exception_2 
-#     PRIVATE 
-#     Boost::thread
-# )
+add_executable(echoserver echoserver.cpp wrapper.cpp)
 
-# add_executable(errorcode errorcode.cpp)
+target_link_libraries(echoserver 
+    PRIVATE 
+    Boost::thread
+)
 
-# target_link_libraries(errorcode 
-#     PRIVATE 
-#     Boost::thread
-# )
+add_executable(clienthttpget clienthttpget.cpp wrapper.cpp)
 
-# add_executable(errorcode_2 errorcode_2.cpp)
-
-# target_link_libraries(errorcode_2 
-#     PRIVATE 
-#     Boost::thread
-# )
-
-# add_executable(timer timer.cpp)
-
-# target_link_libraries(timer 
-#     PRIVATE 
-#     Boost::thread
-# )
-
-# add_executable(timer_2 timer_2.cpp)
-
-# target_link_libraries(timer_2 
-#     PRIVATE 
-#     Boost::thread
-# )
-
-# add_executable(timer_3 timer_3.cpp)
-
-# target_link_libraries(timer_3 
-#     PRIVATE 
-#     Boost::thread
-# )
-
+target_link_libraries(clienthttpget 
+    PRIVATE 
+    Boost::thread
+)

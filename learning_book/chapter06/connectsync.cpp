@@ -36,6 +36,19 @@ void workerThread(boost::asio::io_service& io_service, int counter){
 
 }
 
+void onConnect(const boost::system::error_code &ec){
+    if (ec){
+        global_stream_lock.lock();
+        std::cout<<"Connect error: "<<ec.message()<<".\n";
+        global_stream_lock.unlock();
+    }
+    else{
+        global_stream_lock.lock();
+        std::cout<<"Connected!\n";
+        global_stream_lock.unlock();
+    }
+}
+
 int main(){
     
     boost::shared_ptr<boost::asio::io_service> io_service(new boost::asio::io_service);
@@ -52,7 +65,7 @@ int main(){
         threads.create_thread(boost::bind(&workerThread, boost::ref(*io_service), i));
     }
 
-    boost::asio::ip::tcp::socket socket(*io_service);
+    boost::shared_ptr<boost::asio::ip::tcp::socket> socket(new boost::asio::ip::tcp::socket(*io_service));
 
     try{
         boost::asio::ip::tcp::resolver resolver(*io_service);
@@ -64,7 +77,7 @@ int main(){
         std::cout<<"Connecting to "<<endpoint.address()<<"...\n";
         global_stream_lock.unlock();
 
-        socket.connect(endpoint);
+        socket->async_connect(endpoint, boost::bind(onConnect, boost::placeholders::_1));
 
     }catch(std::exception &ex){
         global_stream_lock.lock();
@@ -75,8 +88,8 @@ int main(){
     std::cin.get();
 
     boost::system::error_code ec;
-    socket.shutdown(boost::asio::ip::tcp::socket::shutdown_both, ec);
-    socket.close(ec);
+    socket->shutdown(boost::asio::ip::tcp::socket::shutdown_both, ec);
+    socket->close(ec);
 
     io_service->stop();
     threads.join_all();
